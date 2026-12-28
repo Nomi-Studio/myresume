@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,7 +10,9 @@
 
     <meta name="description"
         content="Official portfolio of KHAN NUMAN, Computer Science Student at University of Selangor (UNISEL).">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <!-- Website CSS -->
     <link rel="stylesheet" href="css/style.css">
 
@@ -26,7 +28,7 @@
 
     <header class="header">
 
-        <nav class="navbar">
+        <nav class="navbar site-nav">
 
             <a href="index.html" class="logo">
                 KHAN<span>NUMAN.</span>
@@ -34,7 +36,9 @@
 
             <ul class="nav-links" id="navLinks">
 
-                <li><a href="index.html" class="active">Home</a></li>
+                <li>
+                    <a href="index.html" class="active" aria-current="page">Home</a>
+                </li>
 
                 <li><a href="education.html">Education</a></li>
 
@@ -45,13 +49,16 @@
                 <li><a href="projects.html">Projects</a></li>
 
                 <li><a href="contact.html">Contact</a></li>
-                
+
                 <li><a href="campus.html">CAMPUS</a></li>
 
             </ul>
 
             <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu">
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="navLinks"
+                aria-expanded="false">
 
                 <i class="fas fa-bars"></i>
 
@@ -89,8 +96,6 @@
                     </h2>
 
                     <p class="hero-description">
-
-                    
 
                     </p>
 
@@ -176,9 +181,9 @@
             </div>
 
 
-            <div class="about-container">
+            <div class="about-container card-grid">
 
-                <div class="about-card">
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-user-graduate"></i>
@@ -199,7 +204,7 @@
                 </div>
 
 
-                <div class="about-card">
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-code"></i>
@@ -221,7 +226,7 @@
                 </div>
 
 
-                <div class="about-card">
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-briefcase"></i>
@@ -350,3 +355,4 @@
 </body>
 
 </html>
+```

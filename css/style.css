@@ -1,13 +1,9 @@
 
 /* =========================================
    KHAN NUMAN - PREMIUM PORTFOLIO WEBSITE
+   LAB 5 - CSS3 & RESPONSIVE DESIGN
    Main Stylesheet
 ========================================= */
-
-
-/* ---------- GOOGLE FONT ---------- */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
 
 /* ---------- GLOBAL SETTINGS ---------- */
@@ -32,6 +28,9 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
@@ -58,6 +57,16 @@ img {
 }
 
 
+/* ---------- KEYBOARD ACCESSIBILITY ---------- */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+
 /* ---------- NAVIGATION BAR ---------- */
 
 .header {
@@ -80,6 +89,7 @@ img {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
 }
 
 .logo {
@@ -455,11 +465,12 @@ img {
     margin: auto;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
 }
 
 .about-card {
+    min-width: 0;
     background: var(--glass);
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -516,6 +527,50 @@ img {
 
 .about-card a:hover i {
     transform: translateX(5px);
+}
+
+
+/* ---------- LAB 5: CSS GRID CARDS ---------- */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.card {
+    min-width: 0;
+    height: 100%;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                background 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--primary);
+    background: rgba(0, 198, 255, 0.07);
+    box-shadow: 0 15px 35px rgba(0, 198, 255, 0.08);
+}
+
+.about-card.card {
+    height: 100%;
+}
+
+.card-grid .card h3 {
+    margin-bottom: 14px;
+}
+
+.card-grid .card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
 }
 
 
@@ -658,150 +713,7 @@ img {
 }
 
 
-/* ---------- MOBILE RESPONSIVE ---------- */
-
-@media (max-width: 1000px) {
-
-    .hero-content {
-        gap: 35px;
-    }
-
-    .nav-links {
-        gap: 18px;
-    }
-
-    .profile-label {
-        left: -20px;
-    }
-
-}
-
-
-@media (max-width: 768px) {
-
-    .navbar {
-        min-height: 75px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        position: absolute;
-        top: 75px;
-        left: 0;
-        width: 100%;
-
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-
-        padding: 30px 20px;
-        background: rgba(5, 15, 29, 0.97);
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.active {
-        display: flex;
-    }
-
-    .hero {
-        padding: 125px 7% 100px;
-        min-height: auto;
-    }
-
-    .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 55px;
-    }
-
-    .hero-text h1 {
-        letter-spacing: -1.5px;
-    }
-
-    .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-buttons {
-        justify-content: center;
-    }
-
-    .hero-social {
-        margin-top: 30px;
-    }
-
-    .hero-image {
-        max-width: 280px;
-    }
-
-    .profile-label {
-        left: -15px;
-    }
-
-    .scroll-indicator {
-        display: none;
-    }
-
-    .about-container {
-        grid-template-columns: 1fr;
-    }
-
-    .about-section,
-    .projects-preview {
-        padding: 75px 7%;
-    }
-
-    .about-card p {
-        min-height: auto;
-    }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .hero-text h1 {
-        font-size: 39px;
-    }
-
-
-    .hero-text h2 {
-        font-size: 16px;
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .btn {
-        width: 100%;
-    }
-
-    .profile-label {
-        left: -5px;
-        padding: 12px;
-    }
-
-    .section-heading {
-        margin-bottom: 35px;
-    }
-
-    .project-preview-card {
-        padding: 30px 20px;
-    }
-
-}
-
-/* CONTACT PAGE */
+/* ---------- CONTACT PAGE ---------- */
 
 .contact-details {
     display: flex;
@@ -856,6 +768,7 @@ img {
     margin-right: 8px;
 }
 
+
 /* =========================================
    CAMPUS LIFE PAGE
 ========================================= */
@@ -874,6 +787,7 @@ img {
     margin: auto;
 }
 
+
 /* CAMPUS HERO */
 
 .campus-hero {
@@ -882,9 +796,11 @@ img {
     display: flex;
     align-items: center;
     text-align: center;
+
     background:
         radial-gradient(circle at top right, rgba(0, 198, 255, 0.16), transparent 40%),
         linear-gradient(135deg, #0d2340, #07111f 65%, #151333);
+
     border-bottom: 1px solid var(--border);
 }
 
@@ -929,7 +845,13 @@ img {
     color: white;
     font-size: 13px;
     font-weight: 700;
-    background: linear-gradient(110deg, var(--secondary), var(--primary));
+
+    background: linear-gradient(
+        110deg,
+        var(--secondary),
+        var(--primary)
+    );
+
     box-shadow: 0 8px 25px rgba(0, 198, 255, 0.2);
     transition: 0.3s;
 }
@@ -938,6 +860,7 @@ img {
     transform: translateY(-4px);
     box-shadow: 0 12px 30px rgba(0, 198, 255, 0.35);
 }
+
 
 /* INTRODUCTION */
 
@@ -951,6 +874,7 @@ img {
     align-items: flex-start;
     gap: 25px;
     padding: 35px;
+
     border: 1px solid var(--border);
     border-radius: 17px;
     background: var(--glass);
@@ -976,6 +900,7 @@ img {
     font-size: 14px;
     line-height: 1.9;
 }
+
 
 /* GENERAL SECTIONS */
 
@@ -1004,9 +929,11 @@ img {
     margin-top: 12px;
 }
 
+
 /* TABLE CARDS */
 
 .campus-table-card {
+    min-width: 0;
     padding: 25px;
     border: 1px solid var(--border);
     border-radius: 17px;
@@ -1016,8 +943,11 @@ img {
 
 .table-wrap {
     width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
     border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
 }
 
 .campus-table {
@@ -1095,6 +1025,7 @@ img {
     line-height: 1.8;
 }
 
+
 /* ACTIVITIES TABLE */
 
 .activities-table {
@@ -1111,6 +1042,7 @@ img {
     color: white;
 }
 
+
 /* CAMPUS IMAGE */
 
 .campus-gallery-section {
@@ -1121,6 +1053,7 @@ img {
     max-width: 950px;
     margin: auto;
     padding: 12px;
+
     border: 1px solid var(--border);
     border-radius: 18px;
     background: var(--glass);
@@ -1132,6 +1065,13 @@ img {
     max-height: 520px;
     object-fit: cover;
     border-radius: 12px;
+
+    transition: transform 0.6s ease,
+                opacity 0.6s ease;
+}
+
+.campus-image-card img:hover {
+    transform: scale(1.03);
 }
 
 .campus-image-card figcaption {
@@ -1149,12 +1089,20 @@ img {
     font-size: 11px;
 }
 
+
 /* CLOSING SECTION */
 
 .campus-closing {
     padding: 85px 7%;
     text-align: center;
-    background: linear-gradient(120deg, #0d2340, #07111f, #151333);
+
+    background: linear-gradient(
+        120deg,
+        #0d2340,
+        #07111f,
+        #151333
+    );
+
     border-top: 1px solid var(--border);
 }
 
@@ -1172,9 +1120,136 @@ img {
     line-height: 1.9;
 }
 
-/* MOBILE RESPONSIVE */
+
+/* MOBILE TABLE SCROLL HINT */
+
+.table-hint {
+    color: var(--primary);
+    font-size: 13px;
+    text-align: right;
+    margin-bottom: 12px;
+    opacity: 0.85;
+}
+
+@media (min-width: 769px) {
+    .table-hint {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+
+/* TABLETS AND SMALL LAPTOPS */
+
+@media (max-width: 1000px) {
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .profile-label {
+        left: -20px;
+    }
+
+}
+
+
+/* MOBILE NAVIGATION AND LAYOUT */
 
 @media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+
+        padding: 30px 20px;
+        background: rgba(5, 15, 29, 0.97);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding: 125px 7% 100px;
+        min-height: auto;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 55px;
+    }
+
+    .hero-text h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-social {
+        margin-top: 30px;
+    }
+
+    .hero-image {
+        max-width: 280px;
+    }
+
+    .profile-label {
+        left: -15px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .about-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-section,
+    .projects-preview {
+        padding: 75px 7%;
+    }
+
+    .about-card p {
+        min-height: auto;
+    }
 
     .campus-page {
         padding-top: 75px;
@@ -1214,9 +1289,62 @@ img {
     .campus-closing {
         padding: 65px 6%;
     }
+
 }
 
+
+/* SMALL MOBILE SCREENS */
+
+@media (max-width: 600px) {
+
+    .about-container,
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 25px 22px;
+    }
+
+}
+
+
+/* EXTRA SMALL SCREENS */
+
 @media (max-width: 480px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero-text h1 {
+        font-size: 39px;
+    }
+
+    .hero-text h2 {
+        font-size: 16px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .profile-label {
+        left: -5px;
+        padding: 12px;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .project-preview-card {
+        padding: 30px 20px;
+    }
 
     .campus-container {
         width: 92%;
@@ -1240,41 +1368,16 @@ img {
 
 }
 
-@media (max-width: 768px) {
-    .campus-header .navbar {
-        height: auto;
-        padding: 15px 0;
-        flex-direction: column;
-        gap: 15px;
-    }
 
-    .campus-header .nav-links {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-        padding: 10px 0;
-        background: transparent;
-        border: none;
-    }
-}
-/* ======================================
-   CAMPUS PAGE - SMOOTH ANIMATIONS
-====================================== */
-
-/* Smooth scrolling */
-
-html {
-    scroll-behavior: smooth;
-}
-
-/* Campus sections reveal */
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+========================================= */
 
 .campus-reveal {
     opacity: 0;
     transform: translateY(25px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
 }
 
 .campus-visible {
@@ -1282,22 +1385,19 @@ html {
     transform: translateY(0);
 }
 
-/* Smooth campus image loading */
 
-.campus-image-card img {
-    transition: transform 0.6s ease, opacity 0.6s ease;
-}
-
-.campus-image-card img:hover {
-    transform: scale(1.03);
-}
-
-/* Accessibility */
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    html {
-        scroll-behavior: auto;
+    html,
+    * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 
     .campus-reveal,
@@ -1308,21 +1408,3 @@ html {
     }
 
 }
-/* ======================================
-   MOBILE TIMETABLE SCROLL HINT
-====================================== */
-
-.table-hint {
-    color: var(--primary);
-    font-size: 13px;
-    text-align: right;
-    margin-bottom: 12px;
-    opacity: 0.85;
-}
-
-@media (min-width: 769px) {
-    .table-hint {
-        display: none;
-    }
-}
-

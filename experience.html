@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,40 +8,67 @@
 
     <title>Experience | KHAN NUMAN</title>
 
+    <meta name="description"
+        content="Professional journey, freelancing experience and career goals of KHAN NUMAN, Computer Science student at UNISEL.">
+
+    <!-- Website CSS -->
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- ================= NAVIGATION ================= -->
 
     <header class="header">
-        <nav class="navbar">
+
+        <nav class="navbar site-nav">
 
             <a href="index.html" class="logo">
                 KHAN<span>NUMAN.</span>
             </a>
 
             <ul class="nav-links" id="navLinks">
+
                 <li><a href="index.html">Home</a></li>
+
                 <li><a href="education.html">Education</a></li>
+
                 <li><a href="skills.html">Skills</a></li>
-                <li><a href="experience.html" class="active">Experience</a></li>
+
+                <li>
+                    <a href="experience.html" class="active" aria-current="page">
+                        Experience
+                    </a>
+                </li>
+
                 <li><a href="projects.html">Projects</a></li>
+
                 <li><a href="contact.html">Contact</a></li>
+
+                <li><a href="campus.html">CAMPUS</a></li>
+
             </ul>
 
             <button class="menu-toggle" id="menuToggle"
-                aria-label="Open navigation menu">
+                type="button"
+                aria-label="Open navigation menu"
+                aria-controls="navLinks"
+                aria-expanded="false">
+
                 <i class="fas fa-bars"></i>
+
             </button>
 
         </nav>
+
     </header>
 
+
+    <!-- ================= MAIN CONTENT ================= -->
 
     <main>
 
@@ -65,14 +92,16 @@
         </section>
 
 
-        <!-- FREELANCING EXPERIENCE -->
+        <!-- ================= FREELANCING EXPERIENCE ================= -->
 
         <section class="about-section">
 
             <div class="about-container"
                 style="grid-template-columns: 1fr; max-width: 850px;">
 
-                <div class="about-card">
+                <!-- FREELANCING -->
+
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-laptop-code"></i>
@@ -97,7 +126,7 @@
 
                 <!-- CURRENT DEVELOPMENT -->
 
-                <div class="about-card">
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-graduation-cap"></i>
@@ -120,7 +149,7 @@
 
                 <!-- FUTURE GOALS -->
 
-                <div class="about-card">
+                <div class="about-card card">
 
                     <div class="about-icon">
                         <i class="fas fa-rocket"></i>
@@ -144,7 +173,7 @@
         </section>
 
 
-        <!-- WORK APPROACH -->
+        <!-- ================= WORK APPROACH ================= -->
 
         <section class="projects-preview">
 
@@ -177,7 +206,7 @@
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- ================= FOOTER ================= -->
 
     <footer class="footer">
 
@@ -199,7 +228,9 @@
     </footer>
 
 
+    <!-- Website JavaScript -->
     <script src="js/script.js"></script>
 
 </body>
 </html>
+```
