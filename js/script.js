@@ -1,4 +1,4 @@
-```javascript
+
 // ======================================
 // KHAN NUMAN - PORTFOLIO JAVASCRIPT
 // ======================================
@@ -15,10 +15,12 @@ if (menuToggle && navLinks) {
 
         const isOpen = navLinks.classList.toggle("active");
 
-        // Update accessibility state
         menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
-        // Update menu icon
         const icon = menuToggle.querySelector("i");
 
         if (icon) {
@@ -46,6 +48,10 @@ if (navLinks) {
             if (menuToggle) {
 
                 menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
 
                 const icon = menuToggle.querySelector("i");
 
@@ -113,9 +119,6 @@ if ("IntersectionObserver" in window) {
 // CAMPUS PAGE - SMOOTH NAVIGATION
 // ======================================
 
-
-// Smooth scrolling for campus page links
-
 document.querySelectorAll('.campus-page a[href^="#"]').forEach(function (link) {
 
     link.addEventListener("click", function (event) {
@@ -138,7 +141,7 @@ document.querySelectorAll('.campus-page a[href^="#"]').forEach(function (link) {
 });
 
 
-// Campus sections reveal animation
+// CAMPUS SECTIONS REVEAL ANIMATION
 
 const campusElements = document.querySelectorAll(
     ".campus-hero, .campus-intro, .campus-section, .campus-image-card"
@@ -173,4 +176,3 @@ if ("IntersectionObserver" in window) {
     });
 
 }
-```
